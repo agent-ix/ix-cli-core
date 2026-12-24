@@ -15,7 +15,7 @@ relationships:
 
 ix-cli-core SHALL provide a thin adapter over the external
 `@agent-ix/ts-plugin-kit` library so that any consuming CLI can acquire **data**
-plugins (content modules — schemas/skeletons/manifests, not oclif commands) and
+plugins (content modules — schemas/templates/manifests, not oclif commands) and
 bridge **command** plugins into oclif. The adapter wires the leaf library's
 inputs from ix-cli-core's existing runtime/config layout; it does not implement
 source fetching, pinning, or the install registry — those live in the leaf

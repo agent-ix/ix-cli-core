@@ -37,7 +37,7 @@ combination of:
      `static capabilities = { required, optional }`; `BaseCommand.prerun`
      resolves them before side effects.
 4. **A marketplace adapter** over `@agent-ix/ts-plugin-kit` for acquiring
-   _data_ plugins (content modules — schemas/skeletons/manifests, not oclif
+   _data_ plugins (content modules — schemas/templates/manifests, not oclif
    commands). ix-cli-core adapts the external library: it wires the cache root
    and bridges resolved sources to oclif's `@oclif/plugin-plugins`. It does
    **not** implement the fetch/pin/registry mechanism itself.
