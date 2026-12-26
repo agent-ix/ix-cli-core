@@ -4,7 +4,15 @@
 
 > Generic framework foundation for building Agent IX CLIs — config service, secrets service, plugin contract, runtime.
 
-`ix-cli-core` is the shared substrate every Agent IX command-line tool is built on. It takes the parts of a CLI that are tedious and easy to get wrong — typed configuration, secret storage, login, plugin loading, command wiring — and provides them as a single, batteries-included library on top of [oclif](https://oclif.io/). Your CLI declares _what_ it needs; the framework handles _how_ it is stored, validated, resolved, and secured.
+Use the [Rust CLI kit](https://github.com/agent-ix/ix-cli-kit) for process exit
+codes, streams, version provenance and value precedence. The
+[Rust host](https://github.com/agent-ix/ix-cli) owns `ix` command dispatch,
+configuration and provider admission. The kit exposes a Rust interface.
+
+Published versions remain installable. The [retirement record](retirement.md)
+lists consumers, proposed notices and the separate owner decisions for the library.
+
+## Existing npm consumers
 
 ```bash
 pnpm add @agent-ix/ix-cli-core
@@ -233,9 +241,8 @@ await reconcileDefaultSet(/* targets */);
 
 ## Related projects
 
-- **[ix-cli](https://github.com/agent-ix/ix-cli)** — the canonical Agent IX CLI (`ix`), built on this framework. _(Currently private; will be made public soon.)_
-- **[quoin](https://github.com/agent-ix/quoin)** — the spec authoring and validation toolchain for the Agent IX ecosystem.
-- **[ix-flow](https://github.com/agent-ix/ix-flow)** — the agent-driven workflow lifecycle runner.
+- [ix-cli](https://github.com/agent-ix/ix-cli) owns the Rust command host.
+- [ix-cli-kit](https://github.com/agent-ix/ix-cli-kit) supplies the Rust command foundation.
 
 ---
 
