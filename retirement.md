@@ -9,9 +9,11 @@ This change touches documentation only.
 ## Consumers and replacement
 
 The last TypeScript host and its local and elements packages consume this
-framework. They move together in slice D of ix-cli. ix-flow, cli-agent-evals
-and the private consumers tracked under AGE-2382 each need their own consumer
-test record or the owner's decision to drop that consumer.
+framework. They move together in slice D of ix-cli. ix-flow still imports it
+(checked at `7c236731` on 2026-12-27) and holds this slice. cli-agent-evals
+moved off in cli-agent-evals#28. It and the private consumers tracked under
+AGE-2382 each need their consumer test record on that ticket, or the owner's
+decision to drop that consumer.
 
 | Old responsibility | Destination |
 |---|---|
