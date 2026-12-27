@@ -14,13 +14,13 @@ were checked on 2026-12-27. Private consumers are listed on AGE-2382.
 
 | Consumer | Source | Own tests | Needed before the notice |
 |---|---|---|---|
-| cli-agent-evals | Moved off in cli-agent-evals#28 (`dcbca294`) | `pnpm test` at that commit: 26 passed | A release. The newest one on npm, 0.3.1, still depends on this framework |
-| ix-flow | Moved off in ix-flow#51 (`d9acf315`) | Recorded on AGE-2382 | A release. The newest one on npm, 0.3.5, still depends on this framework |
-| filament-examples | Indirect: `agent-evals` pins cli-agent-evals 0.3.0 | None recorded | Move to the new cli-agent-evals release and pass its own tests |
+| cli-agent-evals | Moved off in cli-agent-evals#28 (`dcbca294`) | `pnpm test` at that commit: 26 passed | Nothing. 0.4.1 on npm does not depend on this framework |
+| ix-flow | Moved off in ix-flow#51 (`d9acf315`) | Recorded on AGE-2382 | Nothing. 0.4.1 on npm does not depend on this framework |
+| filament-examples | Indirect: `agent-evals` pins cli-agent-evals 0.4.1 since filament-examples#196 | `cargo test --locked` there: 67 passed, 17 ignored | Nothing. Its lockfile no longer names this framework |
 
-**New consumer releases must precede the notice.** Until then a new install of
-a current consumer release pulls the deprecated package. The same order applies
-to each private consumer: release it without this framework, move the
+**A new consumer release must precede the notice.** Otherwise a new install of
+a current consumer release pulls the deprecated package. This order applies
+to each private consumer too: release it without this framework, move the
 repositories that pin the old release, then send the notice. The owner may
 instead decide to drop a consumer. ix-flow also locks the published 0.12.0
 through a development dependency on its own release 0.3.5, for comparison only.
