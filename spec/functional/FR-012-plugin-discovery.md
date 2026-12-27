@@ -50,6 +50,6 @@ no longer needed.
 
 This supersession applies to **command** plugins (packages that add oclif
 commands) — those are discovered oclif-natively. It does **not** cover **data**
-plugins (content modules: schemas/skeletons/manifests consumed by tools such as
+plugins (content modules: schemas/templates/manifests consumed by tools such as
 quire). Acquiring and pinning those is provided by the marketplace adapter over
 `@agent-ix/ts-plugin-kit` (see [FR-019](./FR-019-marketplace-adapter.md)), which is not an in-tree manifest loader.
