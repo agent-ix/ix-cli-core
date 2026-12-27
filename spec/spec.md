@@ -30,6 +30,12 @@ title: "Master Requirements Specification"
 
 ## 1. Purpose
 
+Shared command behavior moves to ix-cli-kit. The host owns configuration, secrets and dispatch. Oclif integration ends with the legacy host.
+The specification below records the published TypeScript interface for
+pinned consumers. Keep its identifiers as historical migration evidence.
+See [FR-206](https://github.com/agent-ix/ix-cli/blob/main/spec/functional/host/FR-206-retire-typescript-packages.md)
+and the [consumer record](../retirement.md) for the hold points.
+
 This document defines the **scope, intent, and governing requirements framework** for `@agent-ix/ix-cli-core`.
 
 It establishes:
@@ -39,7 +45,7 @@ It establishes:
 - The authoritative structure for requirements, verification, and change control
 - The plugin contract enabling typed config/secrets/capability extensions
 
-`@agent-ix/ix-cli-core` is the **generic foundation** every Agent IX CLI imports. It is not a CLI itself. The IX-specific `ix` binary, its `core` plugin schema (auth, telemetry, theme, update-check), and its service plugins are specified in [`ix://agent-ix/ix-cli`](https://github.com/agent-ix/ix-cli) and consume the requirements defined here.
+`@agent-ix/ix-cli-core` provides the **historical foundation** of the npm host. It is not a CLI itself. The IX-specific `ix` binary, its `core` plugin schema (auth, telemetry, theme, update-check), and its service plugins are specified in [`ix://agent-ix/ix-cli`](https://github.com/agent-ix/ix-cli) for the historical host. The Rust host maintains its own requirements.
 
 This document is the **top-level requirements artifact** for the repository.
 
@@ -92,7 +98,7 @@ This specification does not govern:
 
 ### 3.2 Intended Users
 
-- **CLI authors** building an oclif binary on `@agent-ix/ix-cli-core` (including the main `ix` CLI).
+- **CLI authors** building an oclif binary on `@agent-ix/ix-cli-core` (including the historical npm `ix` CLI).
 - **Plugin authors** publishing oclif plugins that declare config/secrets/env via `ixSchema`.
 - **Developers** whose secrets and config the framework manages on their behalf.
 
