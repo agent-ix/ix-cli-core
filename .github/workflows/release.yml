@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   ci:
-    uses: agent-ix/nodejs-actions/.github/workflows/release.yml@main
+    uses: agent-ix/nodejs-actions/.github/workflows/release.yml@test/internal-npm-release
     with:
       registry: ${{ inputs.registry || 'internal' }}
       dry_run: ${{ inputs.dry_run || false }}
